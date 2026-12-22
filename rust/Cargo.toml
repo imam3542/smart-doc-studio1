@@ -1,0 +1,16 @@
+[package]
+name = "cxcore"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+jni = "0.21"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
